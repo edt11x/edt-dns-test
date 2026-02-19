@@ -54,16 +54,16 @@ brew install knot
 
 ```bash
 # Clone or download the script
-chmod +x dns-transport-test.sh
+chmod +x edt-dns-test.sh
 
 # Verify it works
-./dns-transport-test.sh -h
+./edt-dns-test.sh -h
 ```
 
 ## Usage
 
 ```bash
-./dns-transport-test.sh [OPTIONS] [SERVER...]
+./edt-dns-test.sh [OPTIONS] [SERVER...]
 ```
 
 ### Options
@@ -82,35 +82,35 @@ chmod +x dns-transport-test.sh
 
 ```bash
 # Test default common public servers (no arguments)
-./dns-transport-test.sh
+./edt-dns-test.sh
 
 # Test specific servers
-./dns-transport-test.sh 8.8.8.8 1.1.1.1 9.9.9.9
+./edt-dns-test.sh 8.8.8.8 1.1.1.1 9.9.9.9
 
 # Test all common public DNS servers
-./dns-transport-test.sh -c
+./edt-dns-test.sh -c
 
 # Test common servers plus custom servers
-./dns-transport-test.sh -c 10.0.0.53
+./edt-dns-test.sh -c 10.0.0.53
 
 # Read servers from a file
-./dns-transport-test.sh -f servers.txt
+./edt-dns-test.sh -f servers.txt
 
 # Save results to a log file
-./dns-transport-test.sh -o results.log 8.8.8.8 1.1.1.1
+./edt-dns-test.sh -o results.log 8.8.8.8 1.1.1.1
 
 # Test common servers and save to log
-./dns-transport-test.sh -c -o dns-audit.log
+./edt-dns-test.sh -c -o dns-audit.log
 
 # Read from stdin
-echo "8.8.8.8" | ./dns-transport-test.sh -f -
-cat my-servers.txt | ./dns-transport-test.sh -f -
+echo "8.8.8.8" | ./edt-dns-test.sh -f -
+cat my-servers.txt | ./edt-dns-test.sh -f -
 
 # Verbose mode with custom timeout
-./dns-transport-test.sh -v -t 10 8.8.8.8
+./edt-dns-test.sh -v -t 10 8.8.8.8
 
 # Combine options
-./dns-transport-test.sh -c -v -t 3 -o full-test.log
+./edt-dns-test.sh -c -v -t 3 -o full-test.log
 ```
 
 
@@ -251,7 +251,7 @@ The server has HTTPS but doesn't expose a standard DoH endpoint (`/dns-query`, `
 If tests are timing out, try increasing the timeout:
 
 ```bash
-./dns-transport-test.sh -t 15 8.8.8.8
+./edt-dns-test.sh -t 15 8.8.8.8
 ```
 
 ### Verbose Mode
@@ -259,7 +259,7 @@ If tests are timing out, try increasing the timeout:
 Use `-v` for detailed debugging output:
 
 ```bash
-./dns-transport-test.sh -v 8.8.8.8
+./edt-dns-test.sh -v 8.8.8.8
 ```
 
 ### TLS Inspection / Corporate Networks
@@ -267,7 +267,7 @@ Use `-v` for detailed debugging output:
 If you're on a network with TLS inspection (man-in-the-middle proxy), DoH tests may fail due to certificate verification errors. Use the `-k` flag to skip certificate verification:
 
 ```bash
-./dns-transport-test.sh -k 8.8.8.8 1.1.1.1
+./edt-dns-test.sh -k 8.8.8.8 1.1.1.1
 ```
 
 Note: This only affects DoH testing. DoT will likely still fail on such networks as the proxy typically resets TLS connections on port 853.

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# dns-transport-test.sh
+# edt-dns-test.sh
 # Test DNS servers for secure transport protocols (DoH and DoT)
 #
 # Usage:
-#   ./dns-transport-test.sh [-f file] [-o logfile] [-c] [-t timeout] [-v] [-k] [server1 server2 ...]
+#   ./edt-dns-test.sh [-f file] [-o logfile] [-c] [-t timeout] [-v] [-k] [server1 server2 ...]
 #
 # Options:
 #   -f, --file FILE      Read DNS servers from FILE (one per line)
@@ -18,12 +18,12 @@
 # If no servers are specified, tests default internal servers.
 #
 # Examples:
-#   ./dns-transport-test.sh              # Test default internal servers
-#   ./dns-transport-test.sh -c           # Test common public DNS servers
-#   ./dns-transport-test.sh 8.8.8.8      # Test specific server
-#   ./dns-transport-test.sh -f servers.txt
-#   ./dns-transport-test.sh -o results.log 8.8.8.8
-#   ./dns-transport-test.sh -v -t 10 9.9.9.9
+#   ./edt-dns-test.sh              # Test default internal servers
+#   ./edt-dns-test.sh -c           # Test common public DNS servers
+#   ./edt-dns-test.sh 8.8.8.8      # Test specific server
+#   ./edt-dns-test.sh -f servers.txt
+#   ./edt-dns-test.sh -o results.log 8.8.8.8
+#   ./edt-dns-test.sh -v -t 10 9.9.9.9
 #
 
 set -uo pipefail

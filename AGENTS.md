@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project provides a Bash script (`dns-transport-test.sh`) for testing DNS servers to determine if they support secure/reliable transport protocols:
+This project provides a Bash script (`edt-dns-test.sh`) for testing DNS servers to determine if they support secure/reliable transport protocols:
 
 - **DoT** (DNS over TLS) - Port 853, RFC 7858
 - **DoH** (DNS over HTTPS) - Port 443, RFC 8484
@@ -11,7 +11,7 @@ This project provides a Bash script (`dns-transport-test.sh`) for testing DNS se
 
 | File | Purpose |
 |------|---------|
-| `dns-transport-test.sh` | Main testing script |
+| `edt-dns-test.sh` | Main testing script |
 | `servers-example.txt` | Example input file format |
 | `README.md` | User documentation |
 
@@ -63,7 +63,7 @@ This project provides a Bash script (`dns-transport-test.sh`) for testing DNS se
 
 1. Add IPs to `COMMON_DNS_SERVERS` array with comment
 2. Add SNI hostname mapping in `test_dot()` case statement
-3. Test with: `./dns-transport-test.sh <new-ip>`
+3. Test with: `./edt-dns-test.sh <new-ip>`
 
 ### Adding a New Command Line Option
 
@@ -83,19 +83,19 @@ This project provides a Bash script (`dns-transport-test.sh`) for testing DNS se
 
 ```bash
 # Test with public DNS
-./dns-transport-test.sh -c -t 5
+./edt-dns-test.sh -c -t 5
 
 # Test specific servers
-./dns-transport-test.sh 8.8.8.8 1.1.1.1
+./edt-dns-test.sh 8.8.8.8 1.1.1.1
 
 # Verbose mode for debugging
-./dns-transport-test.sh -v 8.8.8.8
+./edt-dns-test.sh -v 8.8.8.8
 
 # With log output
-./dns-transport-test.sh -o results.log -c
+./edt-dns-test.sh -o results.log -c
 
 # On networks with TLS inspection (skip cert verification)
-./dns-transport-test.sh -k 1.1.1.1 8.8.8.8
+./edt-dns-test.sh -k 1.1.1.1 8.8.8.8
 ```
 
 ## Known Limitations

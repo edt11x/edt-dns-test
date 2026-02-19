@@ -1,4 +1,4 @@
-# Example DNS servers file for dns-transport-test.sh
+# Example DNS servers file for edt-dns-test.sh
 # Lines starting with # are comments
 # One server per line (IP address or hostname)
 
