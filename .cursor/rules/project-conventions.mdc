@@ -1,0 +1,46 @@
+---
+description: General project conventions for DNS testing tools
+alwaysApply: true
+---
+
+# Project Conventions
+
+## About This Project
+
+DNS Secure Transport Tester - a Bash tool for testing DoT/DoH support on DNS servers.
+
+## Documentation Updates
+
+When modifying the script:
+1. Update the header comment block if adding/changing options
+2. Update `usage()` function help text
+3. Update `README.md` with new features
+4. Update `AGENTS.md` if changing architecture
+
+## Commit Messages
+
+Use descriptive commit messages:
+- `feat: Add support for DNS64 testing`
+- `fix: Handle timeout on slow networks`
+- `docs: Update README with new examples`
+
+## Testing Changes
+
+Before committing, test with:
+```bash
+# Verify help works
+./dns-transport-test.sh -h
+
+# Test with at least one public DNS
+./dns-transport-test.sh -t 5 8.8.8.8
+
+# Test log file output
+./dns-transport-test.sh -o /tmp/test.log 1.1.1.1
+```
+
+## Code Style
+
+- Use 4 spaces for indentation
+- Quote all variables: `"$variable"`
+- Use `local` for function variables
+- Add comments for non-obvious logic

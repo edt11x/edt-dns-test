@@ -1,0 +1,53 @@
+---
+description: Bash scripting standards for DNS testing tools
+globs: "**/*.sh"
+alwaysApply: false
+---
+
+# Bash Scripting Standards
+
+## Script Structure
+
+1. Always start with shebang: `#!/usr/bin/env bash`
+2. Use `set -uo pipefail` (avoid `-e` for scripts with expected failures)
+3. Define all configuration variables at the top
+4. Group related functions together
+
+## Error Handling
+
+```bash
+# ❌ BAD - Silent failure
+result=$(some_command)
+
+# ✅ GOOD - Capture exit code
+local exit_code=0
+result=$(some_command) || exit_code=$?
+```
+
+## Output Functions
+
+- Use the `output()` function for all user-facing messages (supports log file)
+- Use `log_verbose()` for debug information
+- Use `print_result_line()` for test results with status indicators
+
+## Adding New DNS Providers
+
+When adding DNS servers to `COMMON_DNS_SERVERS`:
+1. Add both primary and secondary IPs
+2. Add SNI mapping in `test_dot()` function
+3. Use comment to identify the provider
+
+```bash
+# In COMMON_DNS_SERVERS array:
+"1.1.1.1"           # Cloudflare DNS
+"1.0.0.1"           # Cloudflare DNS Secondary
+
+# In test_dot() SNI mapping:
+1.1.1.1|1.0.0.1) sni_name="cloudflare-dns.com" ;;
+```
+
+## Command Line Options
+
+- Short option: single dash, single letter (`-v`)
+- Long option: double dash, full word (`--verbose`)
+- Options with arguments: check for presence before shifting
